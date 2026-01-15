@@ -1,0 +1,137 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+
+/* Тёмная палитра (можешь менять) */
+:root {
+  --bg: #0f1419;
+  --panel: #11161b;
+  --border: #232a31;
+  --text: #e7e9ea;
+  --text-dim: #b7c0c8;
+  --bubble-own: #2b6cb0; /* «мои» (синий) */
+  --bubble-peer: #21262d; /* «чужие» (графит) */
+  --avatar-own: #1a365d;
+  --avatar-peer: #2a2f36;
+}
+
+/* Обёртка чата */
+.chat-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* на весь экран */
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Шапка */
+.chat-header {
+  padding: 12px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Скроллящаяся зона сообщений */
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Состояния */
+.chat-empty,
+.chat-loading,
+.chat-error {
+  margin: 24px auto 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* Ряд сообщения: flex вместо grid */
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Чужие — выравнивание влево по умолчанию */
+.msg-row.theirs {
+  justify-content: flex-start;
+}
+
+/* Свои — тянем пузырёк вправо */
+.msg-row.mine {
+  justify-content: flex-end;
+}
+
+/* Пузырёк сообщения */
+.msg-bubble {
+  max-width: min(76%, 640px);
+  padding: 10px 12px 6px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  word-break: break-word;
+  white-space: pre-wrap;
+  line-height: 1.36;
+}
+
+/* Цвета пузырьков */
+.msg-row.theirs .msg-bubble {
+  background: var(--bubble-peer);
+}
+.msg-row.mine .msg-bubble {
+  background: var(--bubble-own);
+}
+
+/* Текст и «время» */
+.msg-content {
+  font-size: 15px;
+}
+.msg-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+/* Аватар */
+.msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: #cbd5e1;
+  user-select: none;
+  flex: 0 0 32px;
+}
+
+/* Цвет аваторов у своих/чужих */
+.msg-row.theirs .msg-avatar {
+  background: var(--avatar-peer);
+}
+.msg-row.mine .msg-avatar {
+  background: var(--avatar-own);
+}
+
+/* Позиции аватаров: слева у «чужих», справа у «своих» */
+.msg-row.theirs .msg-avatar {
+  order: 0; /* слева */
+  margin-right: 4px;
+}
+.msg-row.mine .msg-avatar {
+  order: 2; /* справа */
+  margin-left: 4px;
+}
